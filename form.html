@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Clinical Profile — LVH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="bg-layer"></div>
+  <div class="bg-grid"></div>
+
+  <nav>
+    <a class="logo" href="{{ url_for('landing') }}">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm-1-13v6l5 3-1 1.7-6-3.7V7h2z" /></svg>
+      </div>
+      <span class="logo-name">LVH Prediction System</span>
+    </a>
+  </nav>
+
+  <form action="{{ url_for('predict') }}" method="POST">
+    <div class="page">
+      <div class="page-header">
+        <h1>Patient Clinical Profile</h1>
+        <p>Enter the patient data required for LVH prediction assessment.</p>
+      </div>
+
+      <!-- Section 1: Demographics -->
+      <div class="section">
+        <div class="section-header"><span class="section-title">Patient Demographics</span></div>
+        <div class="section-body">
+          <div class="field-grid">
+            <div class="field">
+              <label class="field-label">Age (years)</label>
+              <input type="number" name="Age" required placeholder="e.g. 45" min="18" max="120" />
+            </div>
+            <div class="field">
+              <label class="field-label">Gender</label>
+              <select name="Gender" required>
+                <option value="" disabled selected>Select gender</option>
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label">Smoking Status</label>
+              <select name="Smoking" required>
+                <option value="" disabled selected>Select smoking status</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Lipid Profile -->
+      <div class="section">
+        <div class="section-header"><span class="section-title">Lipid Profile</span></div>
+        <div class="section-body">
+          <div class="field-grid">
+            <div class="field">
+              <label class="field-label">Bad Cholesterol (LDL) (mg/dl)</label>
+              <input type="number" step="0.1" name="Bad Cholesterol (LDL)" placeholder="e.g. 130" min="30" max="258" required />
+            </div>
+            <div class="field">
+              <label class="field-label">Good Cholesterol (HDL) (mg/dl)</label>
+              <input type="number" step="0.1" name="Good Cholesterol (HDL)" placeholder="e.g. 50" min="20" max="88" required />
+            </div>
+            <div class="field">
+              <label class="field-label">Blood Sugar (Fasting) (mg/dl)</label>
+              <input type="number" step="0.1" name="Blood Sugar (Fasting)" placeholder="e.g. 100" min="50" max="215" required />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Blood Pressure & Heart Rate -->
+      <div class="section">
+        <div class="section-header"><span class="section-title">Blood Pressure &amp; Heart Rate</span></div>
+        <div class="section-body">
+          <div class="field-grid">
+            <div class="field">
+              <label class="field-label">Body Mass Index (BMI) (kg/m²)</label>
+              <input type="number" step="0.1" name="Body Mass Index (BMI)" placeholder="e.g. 25" min="14" max="46" required />
+            </div>
+            <div class="field">
+              <label class="field-label">Systolic Blood Pressure (mmHg)</label>
+              <input type="number" step="0.1" name="Systolic Blood Pressure" placeholder="e.g. 140" min="85" max="208" required />
+            </div>
+            <div class="field">
+              <label class="field-label">Diastolic Blood Pressure (mmHg)</label>
+              <input type="number" step="0.1" name="Diastolic Blood Pressure" placeholder="e.g. 90" min="50" max="127" required />
+            </div>
+            <div class="field">
+              <label class="field-label">Heart Rate (BPM)</label>
+              <input type="number" step="0.1" name="Heart Rate (BPM)" placeholder="e.g. 72" min="40" max="114" required />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Renal Function -->
+      <div class="section">
+        <div class="section-header"><span class="section-title">Renal Function</span></div>
+        <div class="section-body">
+          <div class="field-grid">
+            <div class="field">
+              <label class="field-label">Triglycerides (mg/dl)</label>
+              <input type="number" step="0.1" name="Triglycerides" placeholder="e.g. 150" min="30" max="357" required />
+            </div>
+            <div class="field">
+              <label class="field-label">Creatinine Level (mg/dl)</label>
+              <input type="number" step="0.01" name="Creatinine Level" placeholder="e.g. 0.9" min="0.3" max="2.2" required />
+            </div>
+            <div class="field">
+              <label class="field-label">Kidney Function (eGFR) (ml/min/1.73m²)</label>
+              <input type="number" step="0.1" name="Kidney Function (eGFR)" placeholder="e.g. 90" min="5" max="141" required />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Footer -->
+      <div class="form-footer">
+        <p class="footer-note">Ensure all values are correct before submission.</p>
+        <button type="submit" class="btn-predict">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>
+          Predict LVH
+        </button>
+      </div>
+    </div>
+  </form>
+</body>
+
+  <style>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --navy: #08122a;
+    --navy2: #0d1b3e;
+    --card: #0f1f45;
+    --card2: #101d3f;
+    --blue: #2e7dff;
+    --blue-bright: #5fa3ff;
+    --cyan: #00d4ff;
+    --teal: #0ff4c6;
+    --white: #ffffff;
+    --white-dim: rgba(255, 255, 255, 0.6);
+    --white-faint: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.1);
+    --border-focus: rgba(46, 125, 255, 0.5);
+    --red: #ff5b5b;
+  }
+
+  html {
+    height: 100%;
+  }
+
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+  }
+
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 40% at 80% 20%, rgba(46, 125, 255, 0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 10% 70%, rgba(0, 212, 255, 0.08) 0%, transparent 55%);
+  }
+
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8, 18, 42, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2.5rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, var(--blue), #0047cc);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 16px rgba(46, 125, 255, 0.35);
+  }
+
+  .logo-mark svg {
+    width: 18px;
+    height: 18px;
+    fill: white;
+  }
+
+  .logo-name {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
+  }
+
+  .page-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .page-header h1 {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 2.2rem;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .page-header p {
+    font-size: 14.5px;
+    color: var(--white-dim);
+    line-height: 1.65;
+  }
+
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.15s; }
+  .section:nth-child(3) { animation-delay: 0.25s; }
+  .section:nth-child(4) { animation-delay: 0.35s; }
+  .section:nth-child(5) { animation-delay: 0.45s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    padding: 15px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .section-title {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .section-body {
+    padding: 22px;
+  }
+
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .field-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--white-dim);
+    letter-spacing: 0.8px;
+  }
+
+  input,
+  select {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 14px;
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    appearance: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+
+  input::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.4)' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+
+  select option {
+    background: #0f1f45;
+    color: var(--white);
+  }
+
+  input:focus,
+  select:focus {
+    border-color: var(--border-focus);
+    background: rgba(46, 125, 255, 0.08);
+    box-shadow: 0 0 0 3px rgba(46, 125, 255, 0.12);
+  }
+
+  .form-footer {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: fadeUp 0.5s 0.55s ease both;
+  }
+
+  .footer-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    flex: 1;
+  }
+
+  .footer-note p {
+    font-size: 12.5px;
+    color: var(--white-dim);
+    line-height: 1.5;
+  }
+
+  .btn-predict {
+    height: 44px;
+    padding: 0 24px;
+    background: var(--blue);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.3px;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 0 24px rgba(46, 125, 255, 0.35);
+  }
+
+  .btn-predict:hover {
+    background: #1a6dff;
+    transform: translateY(-1px);
+    box-shadow: 0 0 35px rgba(46, 125, 255, 0.5);
+  }
+
+  .btn-predict:active {
+    transform: translateY(0);
+  }
+
+  .btn-predict svg {
+    width: 14px;
+    height: 14px;
+    stroke: white;
+    fill: none;
+    stroke-width: 2;
+  }
+
+  @media (max-width: 600px) {
+    .field-grid { grid-template-columns: 1fr; }
+    .form-footer { flex-wrap: wrap; }
+    .footer-note { width: 100%; }
+    .btn-predict { width: 100%; justify-content: center; }
+  }
+  </style>
+</html>
